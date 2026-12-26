@@ -98,110 +98,43 @@
     });
   }
 
-  /* ------------------------------------------------------------------ intro */
-  var CAPS = [
-    { t: 0.05, html: 'Building the device.<span class="sub">Android · Kotlin · Compose</span>' },
-    { t: 0.40, html: 'Five layers of intelligence inside it.<span class="sub">On-device inference</span>' },
-    { t: 0.70, html: 'Beni Suef, Egypt — shipped everywhere.<span class="sub">Moaz Ragab · 2026</span>' }
-  ];
-  var capShown = -1;
-
-  function setCap(i) {
-    if (i === capShown || !introCap) return;
-    capShown = i;
-    if (i < 0) { introCap.classList.remove('on'); introCap.innerHTML = ''; return; }
-    introCap.innerHTML = CAPS[i].html;
-    introCap.classList.add('on');
-  }
-
-  var SKIP_KEY = 'mr-intro-played';
-  var skipIntro = false;
-  try { skipIntro = sessionStorage.getItem(SKIP_KEY) === '1'; } catch (e) {}
-  if (location.search.indexOf('intro=off') > -1) skipIntro = true;
-  if (!MR || !introCanvas) skipIntro = true;
-
+  /* ------------------------------------------------------- cinematic hook */
+  /* The approved intro runs from assets/js/cine.js (extruded 3D phone, layered
+     canvas screens, neural mesh, bloom). Here we only take the handoff. */
   function unlock() {
     body.classList.remove('is-locked');
+    body.classList.remove('intro-lock');
     body.classList.add('ready');
   }
 
-  function handoff(instant) {
-    if (!introEl || introEl.classList.contains('is-done')) return;
-    try { sessionStorage.setItem(SKIP_KEY, '1'); } catch (e) {}
-    var finish = function () {
-      introEl.classList.add('is-done');
-      startHero();
-      unlock();
-      setTimeout(function () {
-        introEl.style.display = 'none';
-        if (introCtl) { try { introCtl.dispose(); } catch (e) {} introCtl = null; }
-      }, 800);
-    };
-    if (instant || reduced || !introCtl) { finish(); return; }
-
-    /* dock the phone into the hero slot before the crossfade */
-    var w = window.innerWidth, h = window.innerHeight;
-    var t = Math.min(h * 0.66, w * 0.62);
-    var from = { x: (w - t * 0.478) / 2, y: (h - t) / 2, w: t * 0.478, h: t };
-    var to = stage ? stage.getBoundingClientRect() : from;
-    var t0 = performance.now(), DUR = 720;
-    function step(now) {
-      var p = Math.min(1, (now - t0) / DUR);
-      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      introCtl.frameAt({
-        x: from.x + (to.x - from.x) * e,
-        y: from.y + (to.y - from.y) * e,
-        w: from.w + (to.w - from.w) * e,
-        h: from.h + (to.h - from.h) * e
-      });
-      if (p < 1) requestAnimationFrame(step);
-      else finish();
-    }
-    requestAnimationFrame(step);
-  }
-
-  function runIntro() {
-    if (!introEl) return;
-    try {
-      introCtl = MR.intro(introCanvas, {
-        onProgress: function (p) {
-          if (introPct) introPct.textContent = String(Math.round(p * 100)).padStart(3, '0');
-          if (introBar) introBar.style.width = (p * 100).toFixed(1) + '%';
-          if (introState) {
-            introState.textContent = p < 0.3 ? 'ASSEMBLING' : p < 0.62 ? 'TRAINING LAYERS' : p < 0.9 ? 'SHIPPING' : 'READY';
-          }
-          var idx = -1;
-          for (var i = 0; i < CAPS.length; i++) if (p >= CAPS[i].t) idx = i;
-          setCap(idx);
-        },
-        onDone: function () { setCap(-1); handoff(false); }
-      });
-    } catch (e) {
-      handoff(true);
-      return;
-    }
-    if (soundOn) sweep();
-    if (introSkip) {
-      introSkip.addEventListener('click', function () { handoff(false); });
-    }
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && introEl && !introEl.classList.contains('is-done')) handoff(false);
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (introCtl) {
-        var nx = (e.clientX / window.innerWidth) * 2 - 1;
-        var ny = (e.clientY / window.innerHeight) * 2 - 1;
-        if (introCtl.setPointer) introCtl.setPointer(nx, ny);
-      }
-    }, { passive: true });
-  }
-
-  if (skipIntro) {
-    if (introEl) introEl.style.display = 'none';
-    unlock();
+  var CINE_KEY = 'mr-cine-played';
+  var cineHandled = false;
+  function onCineDone() {
+    if (cineHandled) return;
+    cineHandled = true;
+    try { sessionStorage.setItem(CINE_KEY, '1'); } catch (e) {}
     startHero();
+    unlock();
+    setTimeout(function () {
+      var c = document.getElementById('cine');
+      if (c) c.remove();
+    }, 1200);
+  }
+
+  var cineSeen = false;
+  try { cineSeen = sessionStorage.getItem(CINE_KEY) === '1'; } catch (e) {}
+  if (location.search.indexOf('cine=off') > -1) cineSeen = true;
+
+  var cineEl = document.getElementById('cine');
+  if (!cineEl || cineSeen || window.__cineDone) {
+    if (cineEl) cineEl.remove();
+    onCineDone();
   } else {
-    runIntro();
+    window.addEventListener('cine:done', onCineDone);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && window.__cine && !cineHandled) window.__cine.finish();
+    });
+    setTimeout(function () { if (!cineHandled && window.__cine) onCineDone(); }, 16000);
   }
 
   /* ------------------------------------------------------------ hero pointer */

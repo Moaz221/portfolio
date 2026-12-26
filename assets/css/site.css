@@ -488,3 +488,35 @@ body.ready .hero-title .ln:nth-child(2)>span{transition-delay:.1s}
 .intro::after{bottom:0}
 .intro.is-done::before,.intro.is-done::after{height:0}
 .intro .vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+
+/* ---------- cinematic hook (#cine) ---------- */
+#cine{position:fixed;inset:0;z-index:9000;background:#000;overflow:hidden;transition:opacity .9s ease}
+#cine.gone{opacity:0;pointer-events:none}
+#cine canvas{display:block;width:100%!important;height:100%!important}
+.cine-bar{position:absolute;left:0;right:0;height:6%;background:#000;z-index:2;pointer-events:none}
+.cine-bar.top{top:0}.cine-bar.bot{bottom:0}
+.cine-scrim{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(2,4,7,.72) 55%,rgba(2,4,7,.92))}
+.cap{position:absolute;left:0;right:0;bottom:12%;text-align:center;z-index:3;padding:0 20px;
+  font-weight:600;font-size:clamp(1.7rem,5.4vw,3.4rem);line-height:1.08;letter-spacing:-.03em;
+  transition:opacity .5s ease;pointer-events:none;text-shadow:0 2px 30px #000}
+.cap span{display:inline-block;background:linear-gradient(100deg,#ffffff,#9dffe4 55%,#2cf2c2);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(44,242,194,.32));animation:capShine 7s linear infinite}
+.cap b{color:#2cf2c2;font-weight:400;animation:capBlink .8s steps(1) infinite;margin-left:2px}
+.cap small{display:block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:.3em;
+  letter-spacing:.24em;text-transform:uppercase;color:#2cf2c2;opacity:.85}
+@keyframes capShine{to{background-position:-220% 0}}
+@keyframes capBlink{50%{opacity:0}}
+.cine-skip{position:absolute;right:24px;bottom:calc(6% + 20px);z-index:4;
+  font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#8b9aa5;border:1px solid rgba(255,255,255,.18);padding:10px 16px;border-radius:99px;
+  background:rgba(4,6,10,.45);backdrop-filter:blur(8px);transition:color .3s,border-color .3s;cursor:pointer}
+.cine-skip:hover{color:#2cf2c2;border-color:#2cf2c2}
+body.intro-lock{overflow:hidden;height:100vh}
+@media (prefers-reduced-motion:reduce){.cap span{animation:none}}
+@media (max-width:640px){
+  .cine-skip{top:calc(6% + 14px);bottom:auto;right:14px;font-size:.55rem;padding:8px 13px}
+  .cap{bottom:15%}
+  .cap small{letter-spacing:.18em}
+}
