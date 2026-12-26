@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Moaz Ragab — Android &amp; AI Engineer</title>
-<meta name="description" content="Moaz Ragab — Android and AI engineer from Egypt. Kotlin and Jetpack Compose on the front, Python, YOLO and RAG on AWS behind it. Selected work: STELLARIS chest X-ray analysis, on-device vision, data studies.">
-<meta name="author" content="Moaz Ragab">
-<meta name="theme-color" content="#04060a">
+<meta name="description" content="Moaz Ragab — Android and AI engineer in Beni Suef, Egypt. Kotlin and Jetpack Compose on the front, Python, computer vision and retrieval behind it. 13 shipped builds, from a chest X-ray analyser to a data-usage firewall.">
+<meta name="author" content="Moaz Ragab Kamel">
+<meta name="theme-color" content="#05070b">
 <link rel="canonical" href="https://moaz221.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moaz Ragab — Android &amp; AI Engineer">
-<meta property="og:description" content="Mobile engineering with AI underneath: Kotlin, Compose, Python, YOLO, RAG and serverless.">
+<meta property="og:description" content="Mobile engineering with AI underneath: Kotlin, Compose, Python, computer vision and serverless.">
 <meta property="og:url" content="https://moaz221.github.io/portfolio/">
 <meta property="og:image" content="https://moaz221.github.io/portfolio/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Moaz Ragab — Android &amp; AI Engineer">
 <meta name="twitter:description" content="Mobile engineering with AI underneath.">
@@ -20,27 +22,41 @@
 <link rel="preload" href="assets/fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232cf2c2'/%3E%3Cpath d='M8 23V9h3.6l4.4 8 4.4-8H24v14h-3.2v-8.6L16.9 22h-1.8l-3.9-7.6V23H8Z' fill='%2304060a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232cf2c2'/%3E%3Cpath d='M8 23V9h3.6l4.4 8 4.4-8H24v14h-3.2v-8.6L16.9 22h-1.8l-3.9-7.6V23H8Z' fill='%2305070b'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Moaz Ragab","jobTitle":"Android & AI Engineer","url":"https://moaz221.github.io/portfolio/","address":{"@type":"PostalAddress","addressCountry":"EG"},"knowsAbout":["Android","Kotlin","Jetpack Compose","Python","PyTorch","TensorFlow Lite","Computer Vision","RAG","AWS Lambda"],"sameAs":["https://github.com/Moaz221","https://www.linkedin.com/in/moaz-ragab-kamel"]}
+{"@context":"https://schema.org","@type":"Person","name":"Moaz Ragab Kamel","alternateName":"Moaz Ragab","jobTitle":"Android & AI Engineer","email":"mailto:moazragab652@gmail.com","telephone":"+201025586813","url":"https://moaz221.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Beni Suef","addressCountry":"EG"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Beni-Suef National University"},"knowsAbout":["Android","Kotlin","Jetpack Compose","Kotlin Multiplatform","Python","PyTorch","TensorFlow Lite","Computer Vision","Retrieval Augmented Generation","AWS Lambda","Firebase"],"sameAs":["https://github.com/Moaz221","https://www.linkedin.com/in/moaz-ragab-kamel","https://mostaql.com/u/MoaRagab","https://khamsat.com/user/moaragab"]}
 </script>
 </head>
-<body>
-<div id="cine" role="presentation">
-  <div class="cine-bar top"></div>
-  <div class="cine-bar bot"></div>
-  <div class="cine-scrim"></div>
-  <div class="cap" id="cineCap"></div>
-  <button class="cine-skip" id="cineSkip">Skip intro</button>
-</div>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"></div>
-<div class="cursor-dot" aria-hidden="true"></div>
+<body class="is-locked">
 
+<!-- ============ CINEMATIC INTRO ============ -->
+<div class="intro" id="intro" role="presentation">
+  <canvas class="intro-canvas" id="introCanvas" aria-hidden="true"></canvas>
+  <div class="intro-grid" aria-hidden="true"></div>
+  <div class="intro-hud">
+    <div class="intro-hud-l">
+      <span class="mono">MOAZ RAGAB</span>
+      <span class="mono dim">PORTFOLIO / 2026</span>
+    </div>
+    <div class="intro-hud-r">
+      <span class="mono dim" id="introState">BOOTING SCENE</span>
+      <span class="mono" id="introPct">000</span>
+    </div>
+  </div>
+  <div class="intro-cap" id="introCap" aria-live="polite"></div>
+  <div class="intro-bar"><i id="introBar"></i></div>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro <span class="mono">ESC</span></button>
+  <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Moaz Ragab — home">
-    <span class="brand-mark">M</span>
-    <span>Moaz Ragab<small>Android &amp; AI</small></span>
+    <span class="brand-mark" aria-hidden="true">M</span>
+    <span class="brand-txt">Moaz Ragab<small>Android &amp; AI</small></span>
   </a>
   <nav class="nav-links" aria-label="Sections">
     <a href="#work">Work</a>
@@ -49,135 +65,100 @@
     <a href="#path">Path</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="nav-cta" href="#contact" data-magnetic>Let's talk</a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i></button>
+  <div class="nav-tools">
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false" title="Toggle interface sound">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="mono" id="soundTxt">SOUND OFF</span>
+    </button>
+    <a class="btn btn-sm btn-primary" href="#contact">Let's talk</a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <a href="#work">Work<em>01</em></a>
-  <a href="#about">About<em>02</em></a>
-  <a href="#stack">Stack<em>03</em></a>
-  <a href="#path">Path<em>04</em></a>
-  <a href="#contact">Contact<em>05</em></a>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <a href="#work"><em class="mono">01</em>Work</a>
+    <a href="#about"><em class="mono">02</em>About</a>
+    <a href="#stack"><em class="mono">03</em>Stack</a>
+    <a href="#path"><em class="mono">04</em>Path</a>
+    <a href="#contact"><em class="mono">05</em>Contact</a>
+    <div class="menu-foot">
+      <a class="mono" href="mailto:moazragab652@gmail.com">moazragab652@gmail.com</a>
+      <a class="mono" href="https://wa.me/201025586813" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
 </div>
 
 <main id="top">
-  <!-- ===================== HERO ===================== -->
+
+  <!-- ============ HERO ============ -->
   <section class="hero">
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="hero-fallback" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-stage" id="stage">
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <span class="stage-tag t1 mono">5 LAYERS</span>
+        <span class="stage-tag t2 mono">ON-DEVICE</span>
+        <span class="stage-tag t3 mono">TFLITE</span>
+        <div class="stage-ring" aria-hidden="true"></div>
+      </div>
 
-    <div class="hero-top">
-      <span class="hero-badge"><i class="dot-live"></i>Available for work</span>
-      <div class="hero-meta">
-        <div>Based in <b>Beni Suef, Egypt</b></div>
-        <div>Android · Kotlin · Python · AWS</div>
+      <div class="hero-copy">
+        <p class="kicker"><i class="dot-live"></i>Available for work · Beni Suef, Egypt</p>
+        <h1 class="hero-title">
+          <span class="ln"><span>Mobile</span></span>
+          <span class="ln"><span class="grad">Intelligence</span></span>
+        </h1>
+        <p class="hero-lede">I'm <strong>Moaz Ragab</strong>, an Android and AI engineer. I build mobile products where the model earns its place: a chest X-ray analyser, a real-time vision HUD, an assistant that answers from a real document set. Shipped, not just prototyped.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work" data-magnetic>
+            See the work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact" data-magnetic>Get in touch</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b data-count="13">0</b><span>Projects shipped</span></li>
+          <li><b data-count="80101">0</b><span>Records analysed</span></li>
+          <li><b data-count="183416">0</b><span>Trips served by API</span></li>
+          <li><b data-count="2">0</b><span>ML services live</span></li>
+        </ul>
       </div>
     </div>
-
-    <h1 class="hero-title">
-      <span class="l"><span>Mobile</span></span>
-      <span class="l"><span class="grad">Intelligence</span></span>
-    </h1>
-
-    <div class="hero-bottom">
-      <p class="hero-lede">
-        I'm Moaz Ragab, an <strong>Android and AI engineer</strong>. I build mobile products where the
-        model earns its place: a chest X-ray analyser, a real-time vision HUD, an assistant that answers
-        from a real document set — shipped, not just prototyped.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work" data-magnetic>
-          View selected work
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#contact" data-magnetic>Get in touch</a>
-      </div>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat"><b data-count="6" data-suffix="">0</b><span>Selected projects</span></div>
-      <div class="stat"><b data-count="80101" data-suffix="">0</b><span>Records analysed</span></div>
-      <div class="stat"><b data-count="183416" data-suffix="">0</b><span>Trips served by API</span></div>
-      <div class="stat"><b data-count="2" data-suffix="">0</b><span>ML services deployed</span></div>
-    </div>
-
-    <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+    <a class="scroll-cue" href="#work" aria-label="Scroll to work"><i aria-hidden="true"></i>Scroll</a>
   </section>
 
-  <!-- ===================== MARQUEE ===================== -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
       <span>Kotlin</span><span>Jetpack Compose</span><span>Kotlin Multiplatform</span><span>Python</span><span>PyTorch</span><span>TensorFlow Lite</span><span>YOLO</span><span>OpenCV</span><span>FastAPI</span><span>RAG</span><span>AWS Lambda</span><span>Spark ML</span><span>Firebase</span>
       <span>Kotlin</span><span>Jetpack Compose</span><span>Kotlin Multiplatform</span><span>Python</span><span>PyTorch</span><span>TensorFlow Lite</span><span>YOLO</span><span>OpenCV</span><span>FastAPI</span><span>RAG</span><span>AWS Lambda</span><span>Spark ML</span><span>Firebase</span>
     </div>
   </div>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">01 / About</span>
-        <div class="sec-head-body">
-          <h2 class="sec-title">Mobile engineering,<br>with AI underneath.</h2>
-          <p class="sec-sub">Computer science and AI student, Android developer, and the person who stays until the release build installs on someone else's phone.</p>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy reveal">
-          <p>I'm Moaz, a <strong>computer science and artificial intelligence student</strong> at Beni-Suef National University, and an Android developer. I like the moment a model stops being a notebook and becomes something a person can hold.</p>
-          <p>Most of what I ship is <strong>Kotlin and Jetpack Compose</strong> on the front, with <strong>Python behind it</strong>: FastAPI, PyTorch, TensorFlow Lite, and serverless on AWS when the running cost has to stay near zero. My graduation project runs a chest X-ray model and a retrieval-based assistant behind a single Android app.</p>
-          <p>I care about the unglamorous parts too: Arabic and English layouts, empty states, error messages a person can act on, and docs so the next developer is not guessing.</p>
-        </div>
-
-        <div class="pillars">
-          <article class="pillar reveal">
-            <h3><em>01</em>Mobile</h3>
-            <p>Kotlin, Jetpack Compose and Kotlin Multiplatform. Offline-first data, clean architecture, RTL layouts, widgets, and release builds people actually install.</p>
-          </article>
-          <article class="pillar reveal">
-            <h3><em>02</em>Applied AI</h3>
-            <p>YOLO and CNN models trained on Colab, exported to TensorFlow Lite and run on-device. RAG assistants on FastAPI with sources, rate limits and a serverless deploy.</p>
-          </article>
-          <article class="pillar reveal">
-            <h3><em>03</em>Product</h3>
-            <p>End to end: UX passes, backend, keys, docs, publishing. I would rather ship a small thing that works than a large thing that does not.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== WORK ===================== -->
+  <!-- ============ WORK ============ -->
   <section class="section" id="work">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">02 / Selected work</span>
-        <div class="sec-head-body">
-          <h2 class="sec-title">Six builds,<br>one obsession.</h2>
-          <p class="sec-sub">Mobile apps, a vision pipeline, a data study and the services behind them. The first one is the one I'd show a stranger.</p>
-        </div>
-      </div>
+      <header class="sec-head reveal">
+        <p class="sec-idx mono">01 — Selected work</p>
+        <h2 class="sec-title">Thirteen builds,<br>one obsession.</h2>
+        <p class="sec-sub">Mobile apps, a vision pipeline, two data studies and the services behind them. Some are public, some are client work I can show but not share. The first one is the one I'd show a stranger.</p>
+      </header>
     </div>
 
-    <!-- ---------- flagship ---------- -->
-    <div class="flagship" id="stellaris">
+    <!-- FLAGSHIP -->
+    <article class="flagship reveal" id="stellaris">
       <div class="flagship-inner">
-        <div class="flagship-bg" aria-hidden="true"></div>
         <div class="wrap flag-grid">
           <div class="flag-copy">
-            <div class="flag-kicker">
-              <span class="tag">Graduation project</span>
-              <span class="mono">2026 · Android · AI</span>
-            </div>
+            <p class="flag-kicker"><span class="pill">Graduation project</span><span class="mono dim">2026 · Android · AI</span></p>
             <h3 class="flag-title">Stellaris<small>LungCare AI — chest X-ray analysis</small></h3>
             <p class="flag-desc">An Android lung-health companion that reads chest X-rays and keeps a patient's respiratory story in one place: symptom tracking, a multi-step risk assessment, an assistant that answers from curated medical sources, and a Vision Lab that scores an uploaded scan.</p>
             <ul class="flag-list">
-              <li>Vision Lab: capture with explicit consent, then a ResNet-based model scores the scan and explains it in plain language.</li>
-              <li>Assistant: retrieval over a curated knowledge base, with sources you can open and a rate-limited serverless endpoint.</li>
-              <li>Care hub: medications, appointments, reminders, side effects, doctor questions and medical records.</li>
-              <li>Arabic and English with full RTL, dark and light themes, home-screen widgets.</li>
+              <li><b>Vision Lab</b> — capture with explicit consent, a ResNet-based model scores the scan, Grad-CAM explains it in plain language.</li>
+              <li><b>Assistant</b> — retrieval over a curated knowledge base with sources you can open, rate-limited and keyed on a serverless endpoint.</li>
+              <li><b>Care hub</b> — medications, appointments, reminders, side effects, doctor questions and records in one timeline.</li>
+              <li><b>Bilingual</b> — Arabic and English with full RTL, dark and light themes, home-screen widgets.</li>
             </ul>
             <div class="chips">
               <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Firebase Auth</span>
@@ -186,82 +167,201 @@
             </div>
             <div class="flag-links">
               <a class="link-arrow" href="https://moaz221.github.io/stellaris-docs/" target="_blank" rel="noopener">Read the docs
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
               <a class="link-arrow" href="https://github.com/Moaz221/STELLARIS" target="_blank" rel="noopener">Source
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-            </div>
-            <div class="flag-progress" aria-hidden="true">
-              <span>Scroll</span><div class="bar"><i id="flagBar"></i></div><span>06 screens</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
             </div>
           </div>
-
           <div class="gallery-mask">
-            <div class="gallery" id="gallery">
-              <figure class="phone"><img src="assets/img/stellaris/risk.webp" width="560" height="1213" alt="STELLARIS multi-step risk assessment screen" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/vision.webp" width="560" height="1213" alt="STELLARIS Vision Lab X-ray analysis result" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/assistant.webp" width="560" height="1213" alt="STELLARIS AI assistant conversation" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/care.webp" width="560" height="1213" alt="STELLARIS care hub with medications and appointments" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/myhealth.webp" width="560" height="1213" alt="STELLARIS health overview screen" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/records.webp" width="560" height="1213" alt="STELLARIS medical records list" loading="lazy" decoding="async"></figure>
-              <figure class="phone"><img src="assets/img/stellaris/onboarding.webp" width="560" height="1213" alt="STELLARIS onboarding screen" loading="lazy" decoding="async"></figure>
+            <div class="gallery" id="gallery" tabindex="0" aria-label="Stellaris screens, drag or swipe">
+              <figure class="phone"><img src="assets/img/stellaris/risk.webp" width="560" height="1213" alt="Stellaris risk assessment screen" loading="lazy" decoding="async"></figure>
+              <figure class="phone"><img src="assets/img/stellaris/vision.webp" width="560" height="1213" alt="Stellaris Vision Lab X-ray analysis result" loading="lazy" decoding="async"></figure>
+              <figure class="phone"><img src="assets/img/stellaris/assistant.webp" width="560" height="1213" alt="Stellaris AI assistant conversation" loading="lazy" decoding="async"></figure>
+              <figure class="phone"><img src="assets/img/stellaris/care.webp" width="560" height="1213" alt="Stellaris care hub with medications and appointments" loading="lazy" decoding="async"></figure>
+              <figure class="phone"><img src="assets/img/stellaris/myhealth.webp" width="560" height="1213" alt="Stellaris health overview screen" loading="lazy" decoding="async"></figure>
+              <figure class="phone"><img src="assets/img/stellaris/records.webp" width="560" height="1213" alt="Stellaris medical records list" loading="lazy" decoding="async"></figure>
             </div>
-            <div class="gallery-hint">Swipe →</div>
+            <p class="gallery-hint mono">Drag →</p>
           </div>
         </div>
       </div>
-    </div>
+    </article>
 
-    <!-- ---------- work rows ---------- -->
-    <div class="wrap work-list">
-      <article class="work-item reveal">
-        <div class="work-media phones">
-          <img src="assets/img/vision/prediction.webp" width="520" height="1102" alt="Vision HUD prediction screen with model ensemble" loading="lazy" decoding="async">
-          <img src="assets/img/vision/canny.webp" width="520" height="1102" alt="Vision HUD Canny edge view" loading="lazy" decoding="async">
-        </div>
-        <div class="work-body">
-          <div class="meta"><span class="mono acc">03</span><span class="mono">2026 · Android · Computer vision</span></div>
-          <h3>Vision HUD<br>mask detection on device</h3>
-          <p>An Android app that runs two models at once: a classifier for the scene and a YOLO detector for face masks. The Canny pipeline is written from scratch in Kotlin — gaussian blur, Sobel, non-maximum suppression, hysteresis — and every pixel stays on the phone.</p>
-          <div class="chips">
-            <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">TensorFlow Lite</span>
-            <span class="chip">YOLO</span><span class="chip">Colab</span><span class="chip">Roboflow</span>
-          </div>
-          <div class="flag-links">
-            <a class="link-arrow" href="https://github.com/Moaz221/amt-computer-vision-android" target="_blank" rel="noopener">Source
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
+    <!-- PROJECT GRID -->
+    <div class="wrap">
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter is-on" data-filter="all" type="button">All<em class="mono">13</em></button>
+        <button class="filter" data-filter="android" type="button">Android<em class="mono">7</em></button>
+        <button class="filter" data-filter="ai" type="button">AI<em class="mono">3</em></button>
+        <button class="filter" data-filter="data" type="button">Data<em class="mono">2</em></button>
+        <button class="filter" data-filter="web" type="button">Web<em class="mono">2</em></button>
+      </div>
 
-      <article class="work-item reveal">
-        <div class="work-media tall">
-          <img src="assets/img/projects/dm3d.webp" width="1440" height="900" alt="3D hotel cancellation study page" loading="lazy" decoding="async">
-        </div>
-        <div class="work-body">
-          <div class="meta"><span class="mono acc">04</span><span class="mono">2026 · Data mining · 3D web</span></div>
-          <h3>Hotel cancellations<br>a 3D data study</h3>
-          <p>A scroll-driven report on 80,101 hotel bookings: cleaning audit, exploratory analysis, encoding and scaling, feature selection, PCA, and four model setups compared. Built as a 3D page so the charts move with the argument instead of sitting in a wall of text.</p>
-          <div class="kv">
-            <div><b>80,101</b><span>Bookings</span></div>
-            <div><b>4</b><span>Model setups</span></div>
-            <div><b>2</b><span>Sites shipped</span></div>
-          </div>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span>
-            <span class="chip">Three.js</span><span class="chip">WebGL</span>
-          </div>
-          <div class="flag-links">
-            <a class="link-arrow" href="https://moaz221.github.io/dm-hotel-cancellations-3d/" target="_blank" rel="noopener">Live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
+      <div class="grid" id="grid">
 
-      <article class="work-item reveal">
-        <div class="work-media">
-          <div class="terminal">
-            <header><i></i><i></i><i></i><span class="mono" style="margin-left:auto;font-size:.56rem">gobike · live</span></header>
-            <pre><span class="c">GET</span> /api/stats
+        <article class="card reveal" data-cat="android">
+          <div class="card-media">
+            <img src="assets/img/projects/mn.webp" width="1280" height="720" alt="MN Manager demo video still" loading="lazy" decoding="async">
+            <button class="play" type="button" data-video="youtube:_yb3U57rSRw" data-vtitle="MN Manager — product demo" aria-label="Play MN Manager demo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="mono">Watch demo</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Kotlin Multiplatform</span></p>
+            <h3>MN Manager</h3>
+            <p>A pharmacy and medical-warehouse system built for the counter: fast POS sales, invoice printing with QR receipts, low-stock and near-expiry alerts, supplier dues, profit reports and offline-first sync across devices.</p>
+            <div class="chips">
+              <span class="chip">KMP</span><span class="chip">Compose Multiplatform</span><span class="chip">Firestore</span><span class="chip">Offline-first</span>
+            </div>
+            <p class="card-note">Arabic and RTL across Android and desktop.</p>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="android">
+          <div class="card-media media-gauge">
+            <div class="gauge" aria-hidden="true">
+              <div class="gauge-ring"><span>406<em>MB</em></span><small>of 1 GB</small></div>
+              <div class="gauge-side">
+                <p class="mono gs-on"><i></i>VPN active</p>
+                <p class="mono">12 apps blocked</p>
+                <p class="mono">Family mode · PIN</p>
+              </div>
+            </div>
+            <button class="play" type="button" data-video="youtube:6qTuutyU8cI" data-vtitle="Usage Guard — product demo" aria-label="Play Usage Guard demo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="mono">Watch demo</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Android</span></p>
+            <h3>Usage Guard</h3>
+            <p>A data-usage firewall. A custom Canvas gauge for live usage, a VpnService that intercepts DNS to block apps and domains, family mode with a PIN, per-app limits, and an insights engine that suggests what to cut.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">MVVM</span><span class="chip">VpnService</span><span class="chip">DataStore</span>
+            </div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://github.com/Moaz221/UsageGuard" target="_blank" rel="noopener">Source
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="ai android">
+          <div class="card-media media-pair">
+            <img src="assets/img/vision/prediction.webp" width="520" height="1102" alt="Vision HUD prediction screen with model ensemble" loading="lazy" decoding="async">
+            <img src="assets/img/vision/canny.webp" width="520" height="1102" alt="Vision HUD Canny edge view" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Computer vision</span></p>
+            <h3>Vision HUD</h3>
+            <p>Two models running at once on the phone: a classifier for the scene and a YOLO detector for face masks. The Canny pipeline is written from scratch in Kotlin — blur, Sobel, non-maximum suppression, hysteresis — and every pixel stays on the device.</p>
+            <div class="chips">
+              <span class="chip">TensorFlow Lite</span><span class="chip">YOLO</span><span class="chip">Compose</span><span class="chip">Colab</span>
+            </div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://github.com/Moaz221/amt-computer-vision-android" target="_blank" rel="noopener">Source
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="android">
+          <div class="card-media media-tree">
+            <div class="tree" aria-hidden="true">
+              <div class="trow"><span class="mono">Faculty</span><b>Computers &amp; AI</b></div>
+              <div class="trow"><span class="mono">Department</span><b>Computer Science</b></div>
+              <div class="trow"><span class="mono">Subject</span><b>Operating Systems</b></div>
+              <div class="trow"><span class="mono">Doctor</span><b>Dr. Wael Gomaa</b></div>
+            </div>
+            <button class="play" type="button" data-video="vimeo:1149476430" data-vtitle="University Management System — screen recording" aria-label="Play University Management System recording">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="mono">Watch demo</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2025</span><span>Android</span></p>
+            <h3>University Management System</h3>
+            <p>A faculty tree that actually behaves like a university: faculties, departments, subjects and doctors to browse and search, email-verified accounts, profile and notification settings, and four levels of access from guest to super admin.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">Firebase</span><span class="chip">Auth</span>
+            </div>
+            <p class="card-note">Admins publish news, activities and events on a schedule.</p>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="android ai">
+          <div class="card-media">
+            <img src="assets/img/projects/medjourney.webp" width="1200" height="675" alt="MedJourney gamified learning platform artwork" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Android · EdTech</span></p>
+            <h3>MedJourney</h3>
+            <p>A medical learning platform built as a game: modules to chapters to lessons, flashcards for active recall, XP and a global ranking, a companion character whose health mirrors your streak, and certificates generated as PDFs when you finish a path.</p>
+            <div class="chips">
+              <span class="chip">Compose</span><span class="chip">Gamification</span><span class="chip">PDF</span><span class="chip">Admin panel</span>
+            </div>
+            <p class="card-note">Private client build — code and assets protected.</p>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="android">
+          <div class="card-media">
+            <img src="assets/img/projects/egypt.webp" width="1200" height="800" alt="Egypt Explorer authentication screens" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2025</span><span>Team project · DEPI</span></p>
+            <h3>Egypt Explorer — auth</h3>
+            <p>My module in a team graduation build: the whole authentication surface, from sign-up and login screens to Firebase wiring, session state and the edge cases around a half-finished registration.</p>
+            <div class="chips">
+              <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Firebase Auth</span><span class="chip">UI/UX</span>
+            </div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://github.com/DEPI-Android/DEPI-Android-Project-Graduation" target="_blank" rel="noopener">Source
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="data web">
+          <div class="card-media">
+            <img src="assets/img/projects/dm3d.webp" width="1440" height="900" alt="3D hotel cancellation study page" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Data mining · 3D web</span></p>
+            <h3>Hotel cancellations</h3>
+            <p>A scroll-driven report on 80,101 hotel bookings: cleaning audit, exploratory analysis, encoding and scaling, feature selection, PCA, and four model setups compared. Built as a 3D page so the charts move with the argument.</p>
+            <div class="kv">
+              <div><b>80,101</b><span>Bookings</span></div>
+              <div><b>4</b><span>Setups</span></div>
+              <div><b>2</b><span>Sites</span></div>
+            </div>
+            <div class="chips"><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">Three.js</span></div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://moaz221.github.io/dm-hotel-cancellations-3d/" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="data web">
+          <div class="card-media">
+            <img src="assets/img/projects/os.webp" width="1440" height="900" alt="Operating systems algorithms interactive site" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2025</span><span>Web · Simulation</span></p>
+            <h3>OS // Algorithms</h3>
+            <p>An operating-systems lab you can play with: CPU scheduling on a steppable Gantt timeline, Banker's safety and deadlock detection, first/best/worst fit, address translation and page replacement with Belady's anomaly. No framework, no build step.</p>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">Canvas</span><span class="chip">CSS</span></div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://moaz221.github.io/os-algorithms/" target="_blank" rel="noopener">Live site
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" data-cat="data">
+          <div class="card-media media-terminal">
+            <div class="terminal">
+              <header><i></i><i></i><i></i><span class="mono">gobike · live</span></header>
+              <pre><span class="c">GET</span> /api/stats
 
 {
   <b>"total_trips"</b>: <em>183416</em>,
@@ -270,136 +370,175 @@
   <b>"subscriber_pct"</b>: <em>89.2</em>,
   <b>"top_user_type"</b>: <em>"Subscriber"</em>
 }</pre>
+            </div>
           </div>
-        </div>
-        <div class="work-body">
-          <div class="meta"><span class="mono acc">05</span><span class="mono">2026 · Backend · Python</span></div>
-          <h3>GoBike<br>bike-share analytics API</h3>
-          <p>A Flask service over 183,416 bike-share trips. It parses uploaded CSV and JSON, caches the heavy aggregates, compresses responses, rate-limits clients, and returns clean stats endpoints a dashboard can consume.</p>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Pandas</span>
-            <span class="chip">NumPy</span><span class="chip">Caching</span><span class="chip">REST</span>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Backend · Python</span></p>
+            <h3>GoBike API</h3>
+            <p>A Flask service over 183,416 bike-share trips. It parses uploaded CSV and JSON, caches the heavy aggregates, compresses responses, rate-limits clients and returns clean stats endpoints a dashboard can consume.</p>
+            <div class="chips"><span class="chip">Flask</span><span class="chip">Pandas</span><span class="chip">Caching</span><span class="chip">REST</span></div>
+            <div class="card-links">
+              <a class="link-arrow" href="https://github.com/Moaz221/gobike-api" target="_blank" rel="noopener">Source
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
           </div>
-          <div class="flag-links">
-            <a class="link-arrow" href="https://github.com/Moaz221/gobike-api" target="_blank" rel="noopener">Source
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="work-item reveal">
-        <div class="work-media">
-          <div style="display:grid;gap:14px;padding:clamp(18px,3vw,30px);height:100%;align-content:center;background:radial-gradient(80% 80% at 20% 0%,rgba(44,242,194,.1),transparent 60%)">
+        <article class="card reveal" data-cat="data ai">
+          <div class="card-media media-metrics">
             <div class="metric"><span>ROC AUC</span><div class="track"><i style="--v:.73"></i></div><b>0.7295</b></div>
             <div class="metric"><span>F1 score</span><div class="track"><i style="--v:.67"></i></div><b>0.6717</b></div>
             <div class="metric"><span>Accuracy</span><div class="track"><i style="--v:.67"></i></div><b>0.6711</b></div>
             <div class="metric"><span>Models compared</span><div class="track"><i style="--v:1"></i></div><b>5</b></div>
           </div>
-        </div>
-        <div class="work-body">
-          <div class="meta"><span class="mono acc">06</span><span class="mono">2026 · Big data · Spark ML</span></div>
-          <h3>Churn prediction<br>on retail data</h3>
-          <p>My part of a team big-data project: a churn pipeline over the Online Retail dataset in Spark ML. Features and label built from the cleaned table, five models trained and compared, logistic regression chosen at AUC 0.73.</p>
-          <div class="chips">
-            <span class="chip">PySpark</span><span class="chip">Spark ML</span><span class="chip">Pandas</span><span class="chip">Colab</span>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2026</span><span>Big data · Spark ML</span></p>
+            <h3>Churn prediction</h3>
+            <p>My part of a team big-data project: a churn pipeline over the Online Retail dataset in Spark ML. Features and label built from the cleaned table, five models trained and compared, logistic regression chosen at AUC 0.73.</p>
+            <div class="chips"><span class="chip">PySpark</span><span class="chip">Spark ML</span><span class="chip">Colab</span></div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="work-item reveal">
-        <div class="work-media">
-          <img src="assets/img/projects/os.webp" width="1440" height="900" alt="Operating systems algorithms interactive site" loading="lazy" decoding="async">
-        </div>
-        <div class="work-body">
-          <div class="meta"><span class="mono acc">07</span><span class="mono">2025 · Web · Simulation</span></div>
-          <h3>OS // Algorithms<br>an interactive lab</h3>
-          <p>An operating-systems lab you can play with: CPU scheduling on a steppable Gantt timeline, Banker's safety and deadlock detection, first/best/worst fit, address translation and page replacement with Belady's anomaly. No framework, no build step.</p>
-          <div class="chips">
-            <span class="chip">JavaScript</span><span class="chip">Canvas</span><span class="chip">HTML</span><span class="chip">CSS</span>
+        <article class="card reveal" data-cat="web">
+          <div class="card-media media-code">
+            <pre class="code"><span class="k">while</span> (playing) {
+  <span class="t">move</span> = readInput();
+  <span class="k">if</span> (beats(move, cpu)) score++;
+  <span class="c">// best of 5, replay any time</span>
+}</pre>
           </div>
-          <div class="flag-links">
-            <a class="link-arrow" href="https://moaz221.github.io/os-algorithms/" target="_blank" rel="noopener">Live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2025</span><span>C++ · Console</span></p>
+            <h3>Rock–Paper–Scissors</h3>
+            <p>A console game in modern C++: clean input handling that survives a typo, a scoring loop, and a replay path that resets state instead of restarting the binary.</p>
+            <div class="chips"><span class="chip">C++</span><span class="chip">OOP</span></div>
           </div>
-        </div>
-      </article>
+        </article>
+
+        <article class="card reveal" data-cat="android">
+          <div class="card-media media-code">
+            <pre class="code"><span class="k">class</span> Task {
+  String title;
+  <span class="k">boolean</span> done;
+  <span class="c">// persisted to file, restored on launch</span>
+}</pre>
+          </div>
+          <div class="card-body">
+            <p class="card-meta mono"><span>2025</span><span>Java</span></p>
+            <h3>TODO</h3>
+            <p>A small productivity tool in Java with persistent storage: tasks survive the process, the file format stays readable, and completion is one tap.</p>
+            <div class="chips"><span class="chip">Java</span><span class="chip">File I/O</span></div>
+          </div>
+        </article>
+
+      </div>
+      <p class="grid-empty mono" id="gridEmpty" hidden>Nothing in this filter yet.</p>
     </div>
   </section>
 
-  <!-- ===================== STACK ===================== -->
-  <section class="section" id="stack">
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">03 / Stack</span>
-        <div class="sec-head-body">
-          <h2 class="sec-title">The tools<br>I reach for.</h2>
-          <p class="sec-sub">What I actually open, and how deep I go with it. Anything marked shipped is running in an app someone else uses.</p>
+      <header class="sec-head reveal">
+        <p class="sec-idx mono">02 — About</p>
+        <h2 class="sec-title">Mobile engineering,<br>with AI underneath.</h2>
+        <p class="sec-sub">Computer science and AI student, Android developer, and the person who stays until the release build installs on someone else's phone.</p>
+      </header>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm Moaz, a <strong>computer science and artificial intelligence student</strong> at Beni-Suef National University, and an Android developer. I like the moment a model stops being a notebook and becomes something a person can hold.</p>
+          <p>Most of what I ship is <strong>Kotlin and Jetpack Compose</strong> on the front, with <strong>Python behind it</strong>: FastAPI, PyTorch, TensorFlow Lite, and serverless on AWS when the running cost has to stay near zero. My graduation project runs a chest X-ray model and a retrieval-based assistant behind a single Android app.</p>
+          <p>I care about the unglamorous parts too: Arabic and English layouts, empty states, error messages a person can act on, and docs so the next developer is not guessing.</p>
+          <p class="about-sign mono">— Beni Suef, Egypt · working in English and Arabic</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <h3><em class="mono">01</em>Mobile</h3>
+            <p>Kotlin, Jetpack Compose and Kotlin Multiplatform. Offline-first data, clean architecture, RTL layouts, widgets, and release builds people actually install.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3><em class="mono">02</em>Applied AI</h3>
+            <p>YOLO and CNN models trained on Colab, exported to TensorFlow Lite and run on-device. RAG assistants on FastAPI with sources, rate limits and a serverless deploy.</p>
+          </article>
+          <article class="pillar reveal">
+            <h3><em class="mono">03</em>Product</h3>
+            <p>End to end: UX passes, backend, keys, docs, publishing. I would rather ship a small thing that works than a large thing that does not.</p>
+          </article>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="sec-idx mono">03 — Stack</p>
+        <h2 class="sec-title">The tools<br>I reach for.</h2>
+        <p class="sec-sub">What I actually open, and how deep I go with it. Anything marked shipped is running in an app someone else uses.</p>
+      </header>
       <div class="stack-grid">
         <article class="stack-card reveal">
           <h3>Mobile</h3>
           <ul>
-            <li>Kotlin <span>daily</span></li>
-            <li>Jetpack Compose <span>daily</span></li>
-            <li>Kotlin Multiplatform <span>shipped</span></li>
-            <li>Material 3, Room, DataStore <span>shipped</span></li>
-            <li>Widgets, notifications <span>shipped</span></li>
+            <li>Kotlin <span class="mono">daily</span></li>
+            <li>Jetpack Compose <span class="mono">daily</span></li>
+            <li>Kotlin Multiplatform <span class="mono">shipped</span></li>
+            <li>Material 3, Room, DataStore <span class="mono">shipped</span></li>
+            <li>Widgets, notifications <span class="mono">shipped</span></li>
           </ul>
         </article>
         <article class="stack-card reveal">
           <h3>AI &amp; data</h3>
           <ul>
-            <li>PyTorch, TensorFlow Lite <span>models</span></li>
-            <li>YOLO, OpenCV <span>vision</span></li>
-            <li>scikit-learn, Spark ML <span>data</span></li>
-            <li>Pandas, NumPy <span>daily</span></li>
-            <li>RAG, FAISS <span>assistants</span></li>
+            <li>PyTorch, TensorFlow Lite <span class="mono">models</span></li>
+            <li>YOLO, OpenCV <span class="mono">vision</span></li>
+            <li>scikit-learn, Spark ML <span class="mono">data</span></li>
+            <li>Pandas, NumPy <span class="mono">daily</span></li>
+            <li>RAG, embeddings <span class="mono">assistants</span></li>
           </ul>
         </article>
         <article class="stack-card reveal">
           <h3>Backend &amp; cloud</h3>
           <ul>
-            <li>Python, FastAPI, Flask <span>APIs</span></li>
-            <li>AWS Lambda <span>deployed</span></li>
-            <li>Firebase Auth, Firestore <span>shipped</span></li>
-            <li>REST, rate limiting <span>shipped</span></li>
+            <li>Python, FastAPI, Flask <span class="mono">APIs</span></li>
+            <li>AWS Lambda <span class="mono">deployed</span></li>
+            <li>Firebase Auth, Firestore <span class="mono">shipped</span></li>
+            <li>REST, rate limiting <span class="mono">shipped</span></li>
           </ul>
         </article>
         <article class="stack-card reveal">
           <h3>Foundations</h3>
           <ul>
-            <li>Git, Gradle <span>daily</span></li>
-            <li>Java, C++ <span>coursework</span></li>
-            <li>SQL, Linux <span>working</span></li>
-            <li>Algorithms &amp; data structures <span>coursework</span></li>
+            <li>Git, Gradle <span class="mono">daily</span></li>
+            <li>Java, C++ <span class="mono">coursework</span></li>
+            <li>SQL, Linux <span class="mono">working</span></li>
+            <li>Algorithms &amp; data structures <span class="mono">coursework</span></li>
           </ul>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ===================== PATH ===================== -->
+  <!-- ============ PATH ============ -->
   <section class="section" id="path">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">04 / Path</span>
-        <div class="sec-head-body">
-          <h2 class="sec-title">Where it<br>comes from.</h2>
-          <p class="sec-sub">Coursework, national training, and the projects that came out of both. No bootcamp shortcuts, just a lot of shipped attempts.</p>
-        </div>
-      </div>
+      <header class="sec-head reveal">
+        <p class="sec-idx mono">04 — Path</p>
+        <h2 class="sec-title">Where it<br>comes from.</h2>
+        <p class="sec-sub">Coursework, a national training programme, and the projects that came out of both. No bootcamp shortcuts, just a lot of shipped attempts.</p>
+      </header>
       <div class="path-grid">
         <div class="path-col reveal">
           <h3>Experience</h3>
           <ul class="timeline">
             <li>
-              <time>2025 — 2026</time>
-              <h4>Android Development — DEPI</h4>
-              <p>Digital Egypt Pioneers Initiative. Android track: architecture, Compose UI and release work, ending in a team graduation project shipped as a real app.</p>
+              <time class="mono">2025</time>
+              <h4>Android Development Trainee — DEPI</h4>
+              <p>Digital Egypt Pioneers Initiative, 07/2025 – 12/2025. Android track: core components, Compose UI, architecture and release work, ending in a team graduation project shipped as a real app.</p>
             </li>
             <li>
-              <time>2026</time>
+              <time class="mono">2026</time>
               <h4>Freelance builds</h4>
               <p>Android apps and small services for small businesses: offline-first data, Firebase, printing, QR invoices and Arabic-first interfaces.</p>
             </li>
@@ -409,12 +548,12 @@
           <h3>Education</h3>
           <ul class="timeline">
             <li>
-              <time>2024 — 2028</time>
+              <time class="mono">2024 — 2028</time>
               <h4>B.Sc. Computer Science — AI track</h4>
               <p>Beni-Suef National University. Algorithms, operating systems, data mining, big data, cloud computing and computer vision.</p>
             </li>
             <li>
-              <time>Ongoing</time>
+              <time class="mono">Ongoing</time>
               <h4>Self-directed</h4>
               <p>Model training on Colab, TensorFlow Lite on device, serverless deploys on AWS, and a growing pile of small tools that solve my own problems.</p>
             </li>
@@ -424,52 +563,108 @@
     </div>
   </section>
 
-  <!-- ===================== CONTACT ===================== -->
+  <!-- ============ CONTACT ============ -->
   <section class="section contact" id="contact">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">05 / Contact</span>
-        <div class="sec-head-body">
-          <h2 class="sec-title">Let's build<br>something.</h2>
-          <p class="sec-sub">Open to Android work, AI features inside mobile products, and the messy middle where both meet. I answer within a day.</p>
+      <header class="sec-head reveal">
+        <p class="sec-idx mono">05 — Contact</p>
+        <h2 class="sec-title">Let's build<br>something.</h2>
+        <p class="sec-sub">Open to Android work, AI features inside mobile products, and the messy middle where both meet. I answer within a day.</p>
+      </header>
+
+      <div class="contact-grid">
+        <div class="contact-main reveal">
+          <a class="contact-mail" href="mailto:moazragab652@gmail.com">moazragab652@gmail.com</a>
+          <p class="contact-sub mono">Beni Suef, Egypt · EET (GMT+2) · available for projects</p>
+
+          <div class="contact-list">
+            <a class="contact-row" href="https://wa.me/201025586813" target="_blank" rel="noopener">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.55 3.75 1.5 5.3L2 22l4.98-1.65a9.8 9.8 0 0 0 5.06 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.7 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.2-4.95-4.4-.14-.2-1.17-1.56-1.17-2.98 0-1.42.75-2.12 1.02-2.4.26-.3.57-.37.76-.37h.55c.17 0 .41-.07.63.48.24.57.8 1.99.87 2.13.07.15.12.32.02.51-.1.2-.15.32-.3.5-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.73 1.2 1.56 1.94 1.07.95 1.97 1.25 2.25 1.39.29.15.45.12.62-.07.17-.2.72-.84.9-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.93.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+              </span>
+              <span class="cl"><b>WhatsApp</b><em class="mono">+20 102 558 6813</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="mailto:moazragab652@gmail.com">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <span class="cl"><b>Email</b><em class="mono">moazragab652@gmail.com</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://www.linkedin.com/in/moaz-ragab-kamel" target="_blank" rel="noopener">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM.5 8h4v16h-4V8Zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4.1 0 4.9 2.7 4.9 6.2V24h-4v-7.1c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.9-2.8 3.8V24h-4V8Z"/></svg>
+              </span>
+              <span class="cl"><b>LinkedIn</b><em class="mono">/in/moaz-ragab-kamel</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://github.com/Moaz221" target="_blank" rel="noopener">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5 1 5.3 1 11.6c0 4.9 3.1 9 7.5 10.4.5.1.7-.2.7-.5v-1.9c-3 .7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.4-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.6 5.1-5 5.4.4.3.8 1 .8 2v3c0 .3.2.6.7.5A11 11 0 0 0 23 11.6C23 5.3 18.3.5 12 .5Z"/></svg>
+              </span>
+              <span class="cl"><b>GitHub</b><em class="mono">github.com/Moaz221</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://mostaql.com/u/MoaRagab" target="_blank" rel="noopener">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg>
+              </span>
+              <span class="cl"><b>Mostaql</b><em class="mono">mostaql.com/u/MoaRagab</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact-row" href="https://khamsat.com/user/moaragab" target="_blank" rel="noopener">
+              <span class="ci" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+              </span>
+              <span class="cl"><b>Khamsat</b><em class="mono">khamsat.com/user/moaragab</em></span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="contact-extra">
+            <a class="btn btn-ghost btn-sm" href="assets/Moaz-Ragab-CV.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg>
+              Download CV
+            </a>
+            <a class="btn btn-ghost btn-sm" href="https://wa.me/201025586813" target="_blank" rel="noopener">Message on WhatsApp</a>
+          </div>
         </div>
-      </div>
-      <a class="contact-mail reveal" href="mailto:moazragab652@gmail.com">moazragab652@gmail.com</a>
-      <div class="socials reveal">
-        <a class="social" href="https://github.com/Moaz221" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5 1 5.3 1 11.6c0 4.9 3.1 9 7.5 10.4.5.1.7-.2.7-.5v-1.9c-3 .7-3.7-1.3-3.7-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.4-.3-5-1.2-5-5.4 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-3 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.6.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.2-2.6 5.1-5 5.4.4.3.8 1 .8 2v3c0 .3.2.6.7.5A11 11 0 0 0 23 11.6C23 5.3 18.3.5 12 .5Z"/></svg>
-          GitHub
-        </a>
-        <a class="social" href="https://www.linkedin.com/in/moaz-ragab-kamel" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM.5 8h4v16h-4V8Zm7.5 0h3.8v2.2h.1c.5-1 1.8-2.2 3.8-2.2 4.1 0 4.9 2.7 4.9 6.2V24h-4v-7.1c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.9-2.8 3.8V24h-4V8Z"/></svg>
-          LinkedIn
-        </a>
-        <a class="social" href="https://moaz221.github.io/stellaris-docs/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>
-          STELLARIS docs
-        </a>
+
+        <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xdkdvyeo" method="POST">
+          <p class="form-head mono">Or send a note</p>
+          <label>Name<input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+          <label>Project<textarea name="message" rows="4" required placeholder="What are you building?"></textarea></label>
+          <button class="btn btn-primary" type="submit" id="formSend">Send message</button>
+          <p class="form-status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© 2026 Moaz Ragab</span>
-  <span>Android · AI · Beni Suef, Egypt</span>
-  <a class="to-top" href="#top">Back to top
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-  </a>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="mono">© <span id="year">2026</span> Moaz Ragab Kamel</p>
+    <p class="mono dim">Android · AI · Beni Suef, Egypt</p>
+    <a class="to-top mono" href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
+<!-- ============ VIDEO MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Video player">
+  <div class="modal-box">
+    <div class="modal-head">
+      <p class="mono" id="modalTitle">Demo</p>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close video">✕</button>
+    </div>
+    <div class="modal-frame" id="modalFrame"></div>
+  </div>
+</div>
+
 <script src="assets/js/three/three.min.js" defer></script>
-<script src="assets/js/three/CopyShader.js" defer></script>
-<script src="assets/js/three/LuminosityHighPassShader.js" defer></script>
-<script src="assets/js/three/EffectComposer.js" defer></script>
-<script src="assets/js/three/RenderPass.js" defer></script>
-<script src="assets/js/three/ShaderPass.js" defer></script>
-<script src="assets/js/three/UnrealBloomPass.js" defer></script>
-<script src="assets/js/intro.js" defer></script>
-<script src="assets/js/hero.js" defer></script>
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
