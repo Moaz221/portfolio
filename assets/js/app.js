@@ -234,6 +234,7 @@
         if (!en.isIntersecting) return;
         var id = '#' + en.target.id;
         links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === id); });
+        $$('.rail a').forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { io.observe(s); });

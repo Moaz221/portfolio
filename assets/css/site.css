@@ -472,3 +472,19 @@ body.ready .hero-title .ln:nth-child(2)>span{transition-delay:.1s}
 .trow::before{content:"";position:absolute;left:5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:1px solid var(--mint);background:#080d13}
 .trow span{font-size:.5rem;letter-spacing:.14em;color:var(--mut);min-width:78px}
 .trow b{font-size:.82rem;font-weight:500;color:var(--ink)}
+
+/* ---------- side rail (section index) ---------- */
+.rail{position:fixed;right:clamp(10px,1.6vw,22px);top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.rail a{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;color:var(--mut-2);transition:color .3s}
+.rail a i{display:block;width:14px;height:1px;background:currentColor;transition:width .35s var(--ease),background .3s}
+.rail a:hover{color:var(--ink-2)}
+.rail a.is-active{color:var(--mint)}
+.rail a.is-active i{width:30px;background:var(--mint);box-shadow:0 0 10px rgba(44,242,194,.8)}
+@media (max-width:1040px){.rail{display:none}}
+
+/* ---------- intro letterbox + vignette ---------- */
+.intro::before,.intro::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#04060a;z-index:2;pointer-events:none;transition:height .9s var(--ease)}
+.intro::before{top:0}
+.intro::after{bottom:0}
+.intro.is-done::before,.intro.is-done::after{height:0}
+.intro .vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
