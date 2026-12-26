@@ -79,7 +79,8 @@ for card in re.findall(r'<article class="stack-card.*?</article>', s, re.S):
     items = []
     for li in re.findall(r'<li>(.*?)</li>', card, re.S):
         lv = re.search(r'<span class="mono">(.*?)</span>', li, re.S)
-        items.append({'name': clean(li), 'level': clean(lv.group(1)) if lv else ''})
+        nm = clean(re.sub(r'<span class="mono">.*?</span>', '', li, flags=re.S))
+        items.append({'name': nm, 'level': clean(lv.group(1)) if lv else ''})
     stacks.append({'group': g, 'items': items})
 
 # ---- path ----
