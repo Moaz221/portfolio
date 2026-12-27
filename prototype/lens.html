@@ -28,6 +28,13 @@
   .layer.inside{background:#04080c;clip-path:circle(150px at 50% 45%);-webkit-clip-path:circle(150px at 50% 45%)}
   .stage.flat .layer.inside{clip-path:none!important;-webkit-clip-path:none!important;position:relative;inset:auto;min-height:520px;will-change:auto}
   .stage.flat .lens{display:none!important}
+  /* touch: no lens at all — a clean flip between the summary and the internals */
+  .stage.mobile .lens{display:none!important}
+  .stage.mobile .layer{position:relative;inset:auto;clip-path:none!important;-webkit-clip-path:none!important}
+  .stage.mobile .layer.inside{display:none}
+  .stage.mobile.show-inside .layer.inside{display:flex}
+  .stage.mobile.show-inside .layer.outside{display:none}
+  .stage.mobile .hint-cursor{display:none}
   .stage.flat .layer.outside{display:none}
 
   .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.55rem;
@@ -219,6 +226,11 @@
   stage.addEventListener('pointerleave', function () { dragging = false; });
 
   toggle.addEventListener('click', function () {
+    if (coarse) {
+      var on = stage.classList.toggle('show-inside');
+      toggle.textContent = on ? 'Back to summary' : 'Show internals';
+      return;
+    }
     flat = !flat;
     stage.classList.toggle('flat', flat);
     lens.style.display = flat ? 'none' : '';
@@ -242,8 +254,7 @@
     /* move the hint under the card so it can never cover the copy */
     document.querySelector('.wrap').appendChild(hint);
     toggle.classList.add('is-primary');
-    flat = true;
-    stage.classList.add('flat');
+    stage.classList.add('mobile');
     lens.style.display = 'none';
     toggle.textContent = 'Show internals';
   }
