@@ -347,21 +347,13 @@
   /* ------------------------------------------------- about portrait cycle */
   var ring = $('#portraitRing');
   if (ring) {
-    var shots = ring.querySelectorAll('img.pr-shot');
-    if (shots.length > 1 && !reduced) {
-      var si = 0, stimer = null;
-      var swapShot = function () {
-        shots[si].classList.remove('is-on');
-        si = (si + 1) % shots.length;
-        shots[si].classList.add('is-on');
-      };
-      var startShots = function () { if (!stimer) stimer = setInterval(swapShot, 3000); };
-      var stopShots = function () { if (stimer) { clearInterval(stimer); stimer = null; } };
-      startShots();
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) stopShots(); else startShots();
-      });
-    }
+    var coinParts = ring.querySelectorAll('.coin, .coin-sheen, .coin-edge');
+    var syncCoin = function () {
+      var state = document.hidden ? 'paused' : 'running';
+      for (var i = 0; i < coinParts.length; i++) coinParts[i].style.animationPlayState = state;
+    };
+    document.addEventListener('visibilitychange', syncCoin);
+    syncCoin();
   }
 
   /* smooth in-page anchors with sticky-nav offset */
