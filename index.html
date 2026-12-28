@@ -258,15 +258,13 @@
 
         <article class="card reveal" data-cat="android">
           <div class="card-media media-tree">
+            <p class="tree-cap mono" aria-hidden="true">Faculty tree · four access levels</p>
             <div class="tree" aria-hidden="true">
               <div class="trow"><span class="mono">Faculty</span><b>Computers &amp; AI</b></div>
               <div class="trow"><span class="mono">Department</span><b>Computer Science</b></div>
               <div class="trow"><span class="mono">Subject</span><b>Operating Systems</b></div>
               <div class="trow"><span class="mono">Doctor</span><b>Dr. Wael Gomaa</b></div>
             </div>
-            <button class="play" type="button" data-video="vimeo:1149476430" data-vtitle="University Management System — screen recording" aria-label="Play University Management System recording">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="mono">Watch demo</span>
-            </button>
           </div>
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>Android</span></p>
@@ -445,7 +443,7 @@
         </div>
         <figure class="portrait reveal">
             <div class="portrait-ring">
-              <img src="assets/img/moaz.jpg" alt="Moaz Ragab" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()">
+              <img src="assets/img/moaz.jpg" alt="Moaz Ragab" width="1200" height="1200" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
               <span class="portrait-mono" aria-hidden="true">MR</span>
             </div>
             <figcaption>Moaz Ragab · Beni Suef</figcaption>
