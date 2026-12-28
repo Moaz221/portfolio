@@ -146,12 +146,14 @@
   /* --------------------------------------------------------------- scroll ui */
   var progress = $('#scrollProgress');
   var nav = $('#nav');
+  var scrim = $('#navScrim');
   var lastY = window.scrollY;
   function onScroll() {
     var y = window.scrollY;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (progress) progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     if (nav) nav.classList.toggle('solid', y > 24);
+    if (scrim) scrim.classList.toggle('on', y > 24);
     if (hero && !reduced) hero.setScroll(Math.min(1, y / (window.innerHeight || 1)) * 0.22);
     lastY = y;
   }

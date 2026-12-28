@@ -113,7 +113,13 @@ ul{margin:0;padding:0;list-style:none}
   box-shadow:0 26px 60px -34px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.045);
   transition:top .45s var(--ease),min-height .45s var(--ease),background .45s,border-color .45s,box-shadow .45s;
 }
-.nav.solid{min-height:64px;background:rgba(5,8,12,.86);border-color:rgba(255,255,255,.1);box-shadow:0 22px 50px -30px rgba(0,0,0,1)}
+.nav-scrim{
+  position:fixed;inset:0 0 auto 0;height:124px;z-index:90;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(5,8,12,.94) 0%,rgba(5,8,12,.74) 46%,rgba(5,8,12,0) 100%);
+  opacity:0;transition:opacity .4s var(--ease)
+}
+.nav-scrim.on{opacity:1}
+.nav.solid{min-height:64px;background:rgba(5,8,12,.95);border-color:rgba(255,255,255,.1);box-shadow:0 22px 50px -30px rgba(0,0,0,1)}
 .brand{justify-self:start;display:flex;align-items:center;flex-shrink:0;text-decoration:none}
 .brand-sig{position:relative;display:inline-block;padding-bottom:5px;
   font-family:'SigHand',cursive;font-weight:600;font-size:1.78rem;line-height:1;

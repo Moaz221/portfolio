@@ -420,6 +420,14 @@
   document.body.appendChild(fab);
   document.body.appendChild(panel);
 
+  /* keep the launcher clear of the hero buttons on small screens */
+  var heroCta = document.querySelector('.hero-cta');
+  if (heroCta && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      fab.classList.toggle('is-tucked', entries[0].isIntersecting);
+    }, {threshold: 0.15}).observe(heroCta);
+  }
+
   var log = $('#aiLog', panel);
   var input = $('#aiInput', panel);
   var chips = $('#aiChips', panel);

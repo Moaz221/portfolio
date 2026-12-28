@@ -10,10 +10,12 @@
 .ai-fab svg{width:20px;height:20px}
 .ai-fab:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 14px 40px rgba(44,242,194,.18)}
 .ai-fab.is-open{opacity:0;pointer-events:none;transform:translateY(10px)}
+.ai-fab{transition:transform .3s var(--ease),border-color .3s,box-shadow .3s,opacity .3s var(--ease)}
 .ai-fab-txt{white-space:nowrap}
 @media (max-width:640px){
   .ai-fab{right:12px;bottom:12px;padding:12px;border-radius:50%}
   .ai-fab-txt{display:none}
+  .ai-fab.is-tucked{opacity:0;pointer-events:none;transform:translateY(16px)}
 }
 
 .ai-panel{
