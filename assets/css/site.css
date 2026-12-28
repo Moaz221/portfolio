@@ -591,6 +591,20 @@ section[id],article[id]{scroll-margin-top:112px}
   background:linear-gradient(102deg,transparent 32%,rgba(255,255,255,.32) 46%,rgba(226,255,247,.2) 53%,transparent 68%);
   transform:translateX(-150%) skewX(-8deg);
   animation:coin-sheen 6s linear infinite}
+.coin-scan{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(44,242,194,0) 0%,rgba(44,242,194,.03) 48%,
+             rgba(60,246,200,.13) 80%,rgba(150,255,235,.42) 93%,rgba(238,255,251,.92) 99%);
+  border-bottom:1.5px solid rgba(230,255,250,.95);
+  box-shadow:0 7px 16px -7px rgba(120,255,225,.7),0 -3px 12px rgba(120,255,225,.3);
+  mix-blend-mode:screen;animation:coin-scan 6s linear infinite;will-change:transform,opacity}
+.coin-a .coin-scan{animation-delay:3s}
+@keyframes coin-scan{
+  0%,20.2%{opacity:0;transform:translateY(-100%)}
+  20.8%{opacity:1;transform:translateY(-96%)}
+  30.2%{opacity:1;transform:translateY(233%)}
+  30.8%{opacity:0;transform:translateY(233%)}
+  100%{opacity:0;transform:translateY(233%)}
+}
 .coin-edge{position:absolute;top:0;left:50%;width:7px;height:100%;margin-left:-3.5px;z-index:2;
   border-radius:3px;pointer-events:none;
   background:linear-gradient(90deg,#3d514b,#d3ece5 34%,#9db6af 62%,#33453f);
@@ -623,8 +637,8 @@ section[id],article[id]{scroll-margin-top:112px}
   100%{opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .coin,.coin-sheen,.coin-edge{animation:none!important}
-  .coin-edge{opacity:0}
+  .coin,.coin-sheen,.coin-edge,.coin-scan{animation:none!important}
+  .coin-edge,.coin-scan{opacity:0}
 }
 @media (max-width:900px){.portrait-ring{perspective:760px}}
 .portrait-mono{font-family:var(--sans);font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);

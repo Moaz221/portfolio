@@ -347,7 +347,7 @@
   /* ------------------------------------------------- about portrait cycle */
   var ring = $('#portraitRing');
   if (ring) {
-    var coinParts = ring.querySelectorAll('.coin, .coin-sheen, .coin-edge');
+    var coinParts = ring.querySelectorAll('.coin, .coin-sheen, .coin-edge, .coin-scan');
     var syncCoin = function () {
       var state = document.hidden ? 'paused' : 'running';
       for (var i = 0; i < coinParts.length; i++) coinParts[i].style.animationPlayState = state;
