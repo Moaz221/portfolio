@@ -151,6 +151,7 @@
           <div class="flag-copy">
             <p class="flag-kicker"><span class="pill">Graduation project</span><span class="mono dim">2026 · Android · AI</span></p>
             <h3 class="flag-title">Stellaris<small>LungCare AI — chest X-ray analysis</small></h3>
+            <p class="flag-problem"><em>Problem</em>A chest X-ray report lives in one system while the patient's respiratory history lives in another.</p>
             <p class="flag-desc">An Android lung-health companion that reads chest X-rays and keeps a patient's respiratory story in one place: symptom tracking, a multi-step risk assessment, an assistant that answers from curated medical sources, and a Vision Lab that scores an uploaded scan.</p>
             <ul class="flag-list">
               <li><b>Vision Lab</b> — capture with explicit consent, a ResNet-based model scores the scan, Grad-CAM explains it in plain language.</li>
@@ -207,7 +208,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Kotlin Multiplatform</span></p>
             <h3>MN Manager</h3>
-            <p>A pharmacy and medical-warehouse system built for the counter: fast POS sales, invoice printing with QR receipts, low-stock and near-expiry alerts, supplier dues, profit reports and offline-first sync across devices.</p>
+            <p class="card-problem"><em class="mono">Problem</em>A pharmacy counter running on paper loses stock, supplier dues and expiry dates.</p><p class="card-build"><em class="mono">Built</em>An offline-first POS: QR invoice printing, low-stock and near-expiry alerts, dues and profit reports, synced across devices. Kotlin Multiplatform, Compose Multiplatform, Firestore.</p><details class="card-detail"><summary class="mono">Details</summary><p>A pharmacy and medical-warehouse system built for the counter: fast POS sales, invoice printing with QR receipts, low-stock and near-expiry alerts, supplier dues, profit reports and offline-first sync across devices.</p></details>
             <div class="chips">
               <span class="chip">KMP</span><span class="chip">Compose Multiplatform</span><span class="chip">Firestore</span><span class="chip">Offline-first</span>
             </div>
@@ -216,15 +217,8 @@
         </article>
 
         <article class="card reveal" data-cat="android">
-          <div class="card-media media-gauge">
-            <div class="gauge" aria-hidden="true">
-              <div class="gauge-ring"><span>406<em>MB</em></span><small>of 1 GB</small></div>
-              <div class="gauge-side">
-                <p class="mono gs-on"><i></i>VPN active</p>
-                <p class="mono">12 apps blocked</p>
-                <p class="mono">Family mode · PIN</p>
-              </div>
-            </div>
+          <div class="card-media">
+            <img src="assets/img/projects/usageguard.webp" width="1280" height="714" alt="Usage Guard app screens: daily usage trend, monthly report and category breakdown" loading="lazy" decoding="async">
             <button class="play" type="button" data-video="youtube:6qTuutyU8cI" data-vtitle="Usage Guard — product demo" aria-label="Play Usage Guard demo">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg><span class="mono">Watch demo</span>
             </button>
@@ -232,7 +226,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Android</span></p>
             <h3>Usage Guard</h3>
-            <p>A data-usage firewall. A custom Canvas gauge for live usage, a VpnService that intercepts DNS to block apps and domains, family mode with a PIN, per-app limits, and an insights engine that suggests what to cut.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Nobody knows which app is eating the data plan until the bundle is gone.</p><p class="card-build"><em class="mono">Built</em>A VpnService that intercepts DNS to block apps and domains, a Canvas gauge for live usage, per-app limits and a PIN-locked family mode. Kotlin, Compose, MVVM, DataStore.</p><details class="card-detail"><summary class="mono">Details</summary><p>A data-usage firewall. A custom Canvas gauge for live usage, a VpnService that intercepts DNS to block apps and domains, family mode with a PIN, per-app limits, and an insights engine that suggests what to cut.</p></details>
             <div class="chips">
               <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">MVVM</span><span class="chip">VpnService</span><span class="chip">DataStore</span>
             </div>
@@ -251,7 +245,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Computer vision</span></p>
             <h3>Vision HUD</h3>
-            <p>Two models running at once on the phone: a classifier for the scene and a YOLO detector for face masks. The Canny pipeline is written from scratch in Kotlin — blur, Sobel, non-maximum suppression, hysteresis — and every pixel stays on the device.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Two vision models on a phone, with no frame leaving the device.</p><p class="card-build"><em class="mono">Built</em>A scene classifier and a YOLO mask detector running together, plus a Canny pipeline written from scratch in Kotlin: blur, Sobel, non-max suppression, hysteresis. TensorFlow Lite, Compose.</p><details class="card-detail"><summary class="mono">Details</summary><p>Two models running at once on the phone: a classifier for the scene and a YOLO detector for face masks. The Canny pipeline is written from scratch in Kotlin — blur, Sobel, non-maximum suppression, hysteresis — and every pixel stays on the device.</p></details>
             <div class="chips">
               <span class="chip">TensorFlow Lite</span><span class="chip">YOLO</span><span class="chip">Compose</span><span class="chip">Colab</span>
             </div>
@@ -277,7 +271,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>Android</span></p>
             <h3>University Management System</h3>
-            <p>A faculty tree that actually behaves like a university: faculties, departments, subjects and doctors to browse and search, email-verified accounts, profile and notification settings, and four levels of access from guest to super admin.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Faculties still browse their own structure through spreadsheets and PDFs.</p><p class="card-build"><em class="mono">Built</em>A faculty to department to subject to doctor tree with search, email-verified accounts and four access levels from guest to super admin. Kotlin, Compose, Firebase.</p><details class="card-detail"><summary class="mono">Details</summary><p>A faculty tree that actually behaves like a university: faculties, departments, subjects and doctors to browse and search, email-verified accounts, profile and notification settings, and four levels of access from guest to super admin.</p></details>
             <div class="chips">
               <span class="chip">Kotlin</span><span class="chip">Compose</span><span class="chip">Firebase</span><span class="chip">Auth</span>
             </div>
@@ -292,7 +286,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Android · EdTech</span></p>
             <h3>MedJourney</h3>
-            <p>A medical learning platform built as a game: modules to chapters to lessons, flashcards for active recall, XP and a global ranking, a companion character whose health mirrors your streak, and certificates generated as PDFs when you finish a path.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Medical students memorise by rereading, and drop off with no reason to come back.</p><p class="card-build"><em class="mono">Built</em>A curriculum shaped as a game: modules to lessons, active-recall flashcards, XP and ranking, a companion whose health mirrors the streak, PDF certificates. Compose, admin panel.</p><details class="card-detail"><summary class="mono">Details</summary><p>A medical learning platform built as a game: modules to chapters to lessons, flashcards for active recall, XP and a global ranking, a companion character whose health mirrors your streak, and certificates generated as PDFs when you finish a path.</p></details>
             <div class="chips">
               <span class="chip">Compose</span><span class="chip">Gamification</span><span class="chip">PDF</span><span class="chip">Admin panel</span>
             </div>
@@ -307,7 +301,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>Team project · DEPI</span></p>
             <h3>Egypt Explorer — auth</h3>
-            <p>My module in a team graduation build: the whole authentication surface, from sign-up and login screens to Firebase wiring, session state and the edge cases around a half-finished registration.</p>
+            <p class="card-problem"><em class="mono">Problem</em>A team app needs one authentication surface that survives half-finished sign-ups.</p><p class="card-build"><em class="mono">Built</em>My module in the team build: the whole auth surface, from sign-up and login screens to Firebase wiring, session state and the edge cases around an abandoned registration. Kotlin, Java, Firebase Auth.</p><details class="card-detail"><summary class="mono">Details</summary><p>My module in a team graduation build: the whole authentication surface, from sign-up and login screens to Firebase wiring, session state and the edge cases around a half-finished registration.</p></details>
             <div class="chips">
               <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Firebase Auth</span><span class="chip">UI/UX</span>
             </div>
@@ -325,7 +319,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Data mining · 3D web</span></p>
             <h3>Hotel cancellations</h3>
-            <p>A scroll-driven report on 80,101 hotel bookings: cleaning audit, exploratory analysis, encoding and scaling, feature selection, PCA, and four model setups compared. Built as a 3D page so the charts move with the argument.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Which bookings get cancelled, and what actually predicts it?</p><p class="card-build"><em class="mono">Built</em>A cleaning and modelling audit of 80,101 bookings: encoding, scaling, feature selection, PCA and four model setups compared, published as a scroll-driven 3D page so the charts move with the argument.</p><details class="card-detail"><summary class="mono">Details</summary><p>A scroll-driven report on 80,101 hotel bookings: cleaning audit, exploratory analysis, encoding and scaling, feature selection, PCA, and four model setups compared. Built as a 3D page so the charts move with the argument.</p></details>
             <div class="kv">
               <div><b>80,101</b><span>Bookings</span></div>
               <div><b>4</b><span>Setups</span></div>
@@ -346,7 +340,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>Web · Simulation</span></p>
             <h3>OS // Algorithms</h3>
-            <p>An operating-systems lab you can play with: CPU scheduling on a steppable Gantt timeline, Banker's safety and deadlock detection, first/best/worst fit, address translation and page replacement with Belady's anomaly. No framework, no build step.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Scheduling and memory algorithms stay abstract until you can step through them.</p><p class="card-build"><em class="mono">Built</em>A steppable lab: CPU scheduling on a Gantt timeline, Banker safety, first/best/worst fit, address translation, page replacement with Belady anomaly. JavaScript and Canvas, no framework, no build step.</p><details class="card-detail"><summary class="mono">Details</summary><p>An operating-systems lab you can play with: CPU scheduling on a steppable Gantt timeline, Banker's safety and deadlock detection, first/best/worst fit, address translation and page replacement with Belady's anomaly. No framework, no build step.</p></details>
             <div class="chips"><span class="chip">JavaScript</span><span class="chip">Canvas</span><span class="chip">CSS</span></div>
             <div class="card-links">
               <a class="link-arrow" href="https://moaz221.github.io/os-algorithms/" target="_blank" rel="noopener">Live site
@@ -373,7 +367,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Backend · Python</span></p>
             <h3>GoBike API</h3>
-            <p>A Flask service over 183,416 bike-share trips. It parses uploaded CSV and JSON, caches the heavy aggregates, compresses responses, rate-limits clients and returns clean stats endpoints a dashboard can consume.</p>
+            <p class="card-problem"><em class="mono">Problem</em>183,416 trips in a CSV are useless to a dashboard until someone serves them.</p><p class="card-build"><em class="mono">Built</em>A Flask service that parses uploaded CSV and JSON, caches the heavy aggregates, compresses responses, rate-limits clients and returns clean stats endpoints. Flask, Pandas.</p><details class="card-detail"><summary class="mono">Details</summary><p>A Flask service over 183,416 bike-share trips. It parses uploaded CSV and JSON, caches the heavy aggregates, compresses responses, rate-limits clients and returns clean stats endpoints a dashboard can consume.</p></details>
             <div class="chips"><span class="chip">Flask</span><span class="chip">Pandas</span><span class="chip">Caching</span><span class="chip">REST</span></div>
             <div class="card-links">
               <a class="link-arrow" href="https://github.com/Moaz221/gobike-api" target="_blank" rel="noopener">Source
@@ -392,7 +386,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2026</span><span>Big data · Spark ML</span></p>
             <h3>Churn prediction</h3>
-            <p>My part of a team big-data project: a churn pipeline over the Online Retail dataset in Spark ML. Features and label built from the cleaned table, five models trained and compared, logistic regression chosen at AUC 0.73.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Which customers leave, and which model is worth deploying?</p><p class="card-build"><em class="mono">Built</em>A Spark ML pipeline over the Online Retail dataset: features and label built from the cleaned table, five models compared, logistic regression chosen at AUC 0.73. PySpark.</p><details class="card-detail"><summary class="mono">Details</summary><p>My part of a team big-data project: a churn pipeline over the Online Retail dataset in Spark ML. Features and label built from the cleaned table, five models trained and compared, logistic regression chosen at AUC 0.73.</p></details>
             <div class="chips"><span class="chip">PySpark</span><span class="chip">Spark ML</span><span class="chip">Colab</span></div>
           </div>
         </article>
@@ -408,7 +402,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>C++ · Console</span></p>
             <h3>Rock–Paper–Scissors</h3>
-            <p>A console game in modern C++: clean input handling that survives a typo, a scoring loop, and a replay path that resets state instead of restarting the binary.</p>
+            <p class="card-problem"><em class="mono">Problem</em>A console game that breaks on a typo is not a game.</p><p class="card-build"><em class="mono">Built</em>Input handling that survives bad input, a scoring loop, and a replay path that resets state instead of restarting the binary. Modern C++, OOP.</p><details class="card-detail"><summary class="mono">Details</summary><p>A console game in modern C++: clean input handling that survives a typo, a scoring loop, and a replay path that resets state instead of restarting the binary.</p></details>
             <div class="chips"><span class="chip">C++</span><span class="chip">OOP</span></div>
           </div>
         </article>
@@ -424,7 +418,7 @@
           <div class="card-body">
             <p class="card-meta mono"><span>2025</span><span>Java</span></p>
             <h3>TODO</h3>
-            <p>A small productivity tool in Java with persistent storage: tasks survive the process, the file format stays readable, and completion is one tap.</p>
+            <p class="card-problem"><em class="mono">Problem</em>Tasks that vanish when the process closes are notes, not a tool.</p><p class="card-build"><em class="mono">Built</em>Persistent tasks in a readable file format, with completion in one tap. Java, file I/O.</p><details class="card-detail"><summary class="mono">Details</summary><p>A small productivity tool in Java with persistent storage: tasks survive the process, the file format stays readable, and completion is one tap.</p></details>
             <div class="chips"><span class="chip">Java</span><span class="chip">File I/O</span></div>
           </div>
         </article>
@@ -449,7 +443,14 @@
           <p>I care about the unglamorous parts too: Arabic and English layouts, empty states, error messages a person can act on, and docs so the next developer is not guessing.</p>
           <p class="about-sign mono">— Beni Suef, Egypt · working in English and Arabic</p>
         </div>
-        <div class="pillars">
+        <figure class="portrait reveal">
+            <div class="portrait-ring">
+              <img src="assets/img/moaz.jpg" alt="Moaz Ragab" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.remove()">
+              <span class="portrait-mono" aria-hidden="true">MR</span>
+            </div>
+            <figcaption>Moaz Ragab · Beni Suef</figcaption>
+          </figure>
+          <div class="pillars">
           <article class="pillar reveal">
             <h3><em class="mono">01</em>Mobile</h3>
             <p>Kotlin, Jetpack Compose and Kotlin Multiplatform. Offline-first data, clean architecture, RTL layouts, widgets, and release builds people actually install.</p>

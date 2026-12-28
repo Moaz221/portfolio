@@ -520,3 +520,40 @@ body.intro-lock{overflow:hidden;height:100vh}
   .cap{bottom:15%}
   .cap small{letter-spacing:.18em}
 }
+
+/* ---------- project cards: problem / built ---------- */
+.card-problem,.card-build{margin:0 0 9px;font-size:.9rem;line-height:1.55;color:var(--ink-2)}
+.card-build{color:var(--ink)}
+.card-problem em,.card-build em{display:inline-block;font-style:normal;font-size:.5rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mint);border:1px solid rgba(44,242,194,.3);border-radius:99px;
+  padding:2px 7px;margin-right:8px;vertical-align:1px}
+.card-detail{margin:0 0 12px}
+.card-detail summary{cursor:pointer;list-style:none;font-size:.55rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mut-2);transition:color .25s}
+.card-detail summary::-webkit-details-marker{display:none}
+.card-detail summary::before{content:"+ ";color:var(--mint)}
+.card-detail[open] summary::before{content:"\2013 "}
+.card-detail summary:hover{color:var(--ink-2)}
+.card-detail p{margin:9px 0 0;font-size:.83rem;line-height:1.6;color:var(--mut)}
+.flag-problem{margin:0 0 16px;font-size:1rem;line-height:1.6;color:var(--ink-2);max-width:56ch}
+.flag-problem em{display:inline-block;font-style:normal;font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mint);border:1px solid rgba(44,242,194,.3);border-radius:99px;padding:2px 7px;margin-right:9px}
+
+/* keep anchored sections clear of the fixed nav */
+section[id],article[id]{scroll-margin-top:86px}
+
+/* ---------- portrait slot (About) ---------- */
+.portrait{width:clamp(168px,20vw,232px);margin:0 0 26px;display:flex;flex-direction:column;align-items:center}
+.portrait-ring{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 20%,rgba(44,242,194,.16),rgba(255,255,255,.02) 60%),#080d12;
+  border:1px solid rgba(44,242,194,.35);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 24px 60px rgba(0,0,0,.5)}
+.portrait-ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.portrait-mono{font-family:var(--sans);font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);
+  letter-spacing:-.04em;color:var(--mint);opacity:.9}
+.portrait figcaption{margin-top:14px;text-align:center;font-family:var(--mono);font-size:.58rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--mint);opacity:.72;line-height:1.6}
+@media (max-width:640px){
+  .portrait{width:152px;margin:0 auto 22px}
+  .portrait figcaption{font-size:.55rem;letter-spacing:.14em;margin-top:12px}
+}
