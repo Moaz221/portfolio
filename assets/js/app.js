@@ -344,6 +344,26 @@
     el.addEventListener('pointerenter', function () { tone(1180, 0.06, 'sine', 0.012); });
   });
 
+  /* ------------------------------------------------- about portrait cycle */
+  var ring = $('#portraitRing');
+  if (ring) {
+    var shots = ring.querySelectorAll('img.pr-shot');
+    if (shots.length > 1 && !reduced) {
+      var si = 0, stimer = null;
+      var swapShot = function () {
+        shots[si].classList.remove('is-on');
+        si = (si + 1) % shots.length;
+        shots[si].classList.add('is-on');
+      };
+      var startShots = function () { if (!stimer) stimer = setInterval(swapShot, 3000); };
+      var stopShots = function () { if (stimer) { clearInterval(stimer); stimer = null; } };
+      startShots();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopShots(); else startShots();
+      });
+    }
+  }
+
   /* smooth in-page anchors with sticky-nav offset */
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {

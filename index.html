@@ -442,8 +442,9 @@
           <p class="about-sign mono">— Beni Suef, Egypt · working in English and Arabic</p>
         </div>
         <figure class="portrait reveal">
-            <div class="portrait-ring">
-              <img src="assets/img/moaz-portrait.jpg" alt="Moaz Ragab" width="760" height="760" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+            <div class="portrait-ring" id="portraitRing">
+              <img class="pr-shot is-on" src="assets/img/moaz-portrait.jpg" alt="Moaz Ragab" width="760" height="760" fetchpriority="high" decoding="sync" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+              <img class="pr-shot" src="assets/img/moaz-portrait-2.jpg" alt="" width="760" height="760" decoding="async" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
               <span class="portrait-mono" aria-hidden="true">MR</span>
             </div>
             <figcaption>Moaz Ragab · Beni Suef</figcaption>
