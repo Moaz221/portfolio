@@ -286,6 +286,8 @@ body.ready .hero-title .ln:nth-child(2)>span{transition-delay:.1s}
 .card-media{position:relative;overflow:hidden;background:#0a1017;aspect-ratio:16/10}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
 .card:hover .card-media img{transform:scale(1.045)}
+.card-media.media-doc{background:#0e0e0e}
+.card-media.media-doc img{object-fit:contain}
 .card-media.media-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
 .card-media.media-pair img{aspect-ratio:520/1102;object-fit:cover;object-position:top}
 .play{
