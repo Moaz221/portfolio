@@ -338,7 +338,7 @@ body.ready .hero-title .ln:nth-child(2)>span{transition-delay:.1s}
 .code .k{color:#c792ea}.code .t{color:#ffcb6b}.code .c{color:var(--mut-2)}
 
 /* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.about-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
 .about-copy{display:flex;flex-direction:column;gap:16px;max-width:62ch}
 .about-copy p{color:var(--ink-2)}
 .about-copy strong{color:var(--ink);font-weight:600}
