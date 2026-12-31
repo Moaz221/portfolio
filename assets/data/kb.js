@@ -37,10 +37,10 @@ window.MR_KB={
  "about": {
   "lead": "02 — About",
   "body": [
+   "Moaz Ragab Kamel is an Android developer and AI engineer based in Beni Suef, Egypt. He builds native Android apps in Kotlin and Jetpack Compose, with machine learning on the device (TensorFlow Lite, YOLO, ResNet50, Grad-CAM) and Python services behind them (FastAPI, PyTorch, AWS Lambda).",
    "I'm Moaz, a computer science and artificial intelligence student at Beni-Suef National University, and an Android developer. I like the moment a model stops being a notebook and becomes something a person can hold.",
    "Most of what I ship is Kotlin and Jetpack Compose on the front, with Python behind it: FastAPI, PyTorch, TensorFlow Lite, and serverless on AWS when the running cost has to stay near zero. My graduation project runs a chest X-ray model and a retrieval-based assistant behind a single Android app.",
-   "I care about the unglamorous parts too: Arabic and English layouts, empty states, error messages a person can act on, and docs so the next developer is not guessing.",
-   "Kotlin, Jetpack Compose and Kotlin Multiplatform. Offline-first data, clean architecture, RTL layouts, widgets, and release builds people actually install."
+   "I care about the unglamorous parts too: Arabic and English layouts, empty states, error messages a person can act on, and docs so the next developer is not guessing."
   ]
  },
  "projects": [
@@ -159,7 +159,7 @@ window.MR_KB={
     "id": "6qTuutyU8cI",
     "title": "Usage Guard — product demo"
    },
-   "img": "",
+   "img": "assets/img/projects/usageguard.webp",
    "featured": false,
    "aliases": [
     "يوسيج جارد",
@@ -229,10 +229,7 @@ window.MR_KB={
    ],
    "links": [],
    "note": "",
-   "video": {
-    "id": "1149476430",
-    "title": "University Management System — screen recording"
-   },
+   "video": null,
    "img": "",
    "featured": false,
    "aliases": [
@@ -331,7 +328,7 @@ window.MR_KB={
    ],
    "note": "",
    "video": null,
-   "img": "assets/img/projects/dm3d.webp",
+   "img": "assets/img/projects/hotel.webp",
    "featured": false,
    "aliases": [
     "الفنادق",
@@ -593,6 +590,28 @@ window.MR_KB={
      "level": "coursework"
     }
    ]
+  }
+ ],
+ "models": [
+  {
+   "models": "MobileNetV2 · InceptionV3 · ResNet50 · EfficientNet",
+   "used_for": "Image classification on-device, plus an ensemble of all four — the model picker in the computer-vision app."
+  },
+  {
+   "models": "YOLO, custom-trained (TensorFlow Lite)",
+   "used_for": "Mask / no-mask detection trained on Colab and running offline inside the same Android app."
+  },
+  {
+   "models": "ResNet50 + Grad-CAM",
+   "used_for": "Scores a chest X-ray and explains the score in plain language — STELLARIS Vision Lab."
+  },
+  {
+   "models": "VGG-19 · InceptionV3 · AlexNet · custom CNN",
+   "used_for": "Ensemble behind the real-time vision HUD, with Canny edges alongside."
+  },
+  {
+   "models": "Logistic Regression · Random Forest · Gradient-Boosted Trees · KNN · Decision Tree",
+   "used_for": "Five churn models compared on 80,101 hotel bookings; the best landed at 0.73 AUC."
   }
  ],
  "path": {

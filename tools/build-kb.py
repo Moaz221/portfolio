@@ -83,6 +83,15 @@ for card in re.findall(r'<article class="stack-card.*?</article>', s, re.S):
         items.append({'name': nm, 'level': clean(lv.group(1)) if lv else ''})
     stacks.append({'group': g, 'items': items})
 
+# ---- models ----
+models = []
+mb = re.search(r'<div class="models[^"]*"[^>]*>(.*?)<!-- ============ PATH', s, re.S)
+if mb:
+    for li in re.findall(r'<li>(.*?)</li>', mb.group(1), re.S):
+        b = re.search(r'<b>(.*?)</b>', li, re.S)
+        sp = re.search(r'<span>(.*?)</span>', li, re.S)
+        models.append({'models': clean(b.group(1)) if b else '', 'used_for': clean(sp.group(1)) if sp else ''})
+
 # ---- path ----
 path = {'experience': [], 'education': []}
 pm = re.search(r'<section[^>]*id="path".*?</section>', s, re.S).group(0)
@@ -132,7 +141,7 @@ kb = {
             {'label': 'Khamsat', 'href': 'https://khamsat.com/user/moaragab'},
         ],
     },
-    'about': about, 'projects': projects, 'stacks': stacks, 'path': path, 'contact': contact,
+    'about': about, 'projects': projects, 'stacks': stacks, 'models': models, 'path': path, 'contact': contact,
     'counts': {'projects': len(projects)},
 }
 
@@ -147,5 +156,6 @@ out.write_text('/* generated from index.html by tools/build-kb.py — the assist
                + json.dumps(kb, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 print('projects:', len(projects), [p['name'] for p in projects])
 print('stacks:', [(g['group'], len(g['items'])) for g in stacks])
+print('models:', len(models))
 print('path:', {k: len(v) for k, v in path.items()})
 print('contact links:', len(contact['links']), 'size:', out.stat().st_size)

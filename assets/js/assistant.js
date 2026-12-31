@@ -178,6 +178,17 @@
     };
   }
 
+  function modelsAnswer(lang) {
+    var ms = (KB.models || []).map(function (m) { return '• ' + m.models + ' — ' + m.used_for; });
+    if (!ms.length) return stackAnswer(lang);
+    if (lang === 'ar') {
+      return { text: 'الموديلات اللي اشتغل بيها فعلاً، وكل واحد جانب المشروع:\n' + ms.join('\n'),
+               links: [{ label: 'Stack', href: '#stack' }, { label: 'Models', href: '#models' }] };
+    }
+    return { text: 'Models he has actually trained and shipped, each beside the project:\n' + ms.join('\n'),
+             links: [{ label: 'Stack', href: '#stack' }, { label: 'Models', href: '#models' }] };
+  }
+
   function stackAnswer(lang) {
     var g = KB.stacks.map(function (s) {
       return s.group + ': ' + s.items.map(function (x) { return x.name + (x.level ? ' (' + x.level + ')' : ''); }).join(', ');
@@ -256,6 +267,7 @@
     { id: 'about', ar: ['مين معاذ', 'عن معاذ', 'من هو', 'نبذه', 'مين ميزو'], en: ['who is moaz', 'about him', 'about moaz', 'bio', 'background'] },
     { id: 'contact', ar: ['تواصل', 'ايميل', 'ايميله', 'واتساب', 'تليفون', 'رقم', 'كلمه', 'شغل معاه', 'فريلانس', 'وظيفه', 'توظيف'], en: ['contact', 'email', 'phone', 'whatsapp', 'hire', 'reach', 'freelance', 'available for work'] },
     { id: 'cv', ar: ['سيره', 'ريزيومي', 'سي في'], en: ['cv', 'resume'] },
+    { id: 'models', ar: ['موديل', 'موديلات', 'نماذج', 'نموذج', 'ذكاء اصطناعي'], en: ['model', 'models', 'resnet', 'yolo', 'mobilenet', 'inception', 'efficientnet', 'grad-cam', 'gradcam', 'vgg', 'alexnet', 'neural net', 'machine learning model'] },
     { id: 'stack', ar: ['ستاك', 'مهارات', 'تقنيات', 'تكنولوجي', 'بيستخدم', 'بتستخدم', 'بيشتغل', 'شغال بايه'], en: ['stack', 'skills', 'tech', 'tools', 'technologies'] },
     { id: 'projects', ar: ['مشاريع', 'اعمال', 'بورتفوليو', 'عمل ايه', 'عمل اكتر'], en: ['projects', 'work', 'portfolio', 'built', 'build', 'made'] },
     { id: 'education', ar: ['جامعه', 'كليه', 'دراسه', 'اتعلم فين', 'بكالوريوس'], en: ['education', 'university', 'study', 'degree', 'college'] },
@@ -269,6 +281,8 @@
 
   function intentOf(q) {
     var n = ' ' + norm(q) + ' ';
+    /* Arabic "ال" prefix: "المشاريع" must still match the keyword "مشاريع" */
+    var nAr = n.replace(/(^|\s)ال/g, '$1');
     for (var i = 0; i < INTENTS.length; i++) {
       var it = INTENTS[i];
       var words = it.ar.concat(it.en);
@@ -277,6 +291,7 @@
         if (!w) continue;
         if (w.indexOf(' ') === -1) {
           if (n.indexOf(' ' + w + ' ') >= 0) return it.id;
+          if (nAr !== n && nAr.indexOf(' ' + w + ' ') >= 0) return it.id;
           if (w.length > 3 && (n.indexOf(' ' + w + 's ') >= 0 || n.indexOf(' ' + w + 'es ') >= 0)) return it.id;
         } else if (n.indexOf(w) >= 0) {
           return it.id;
@@ -331,6 +346,8 @@
             : 'The CV is a two-page PDF on the site, and everything in it matches what is written here.',
           links: [{ label: 'Download CV', href: P.cv }]
         };
+      case 'models':
+        return modelsAnswer(lang);
       case 'stack':
         return stackAnswer(lang);
       case 'projects':
