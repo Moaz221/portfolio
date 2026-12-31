@@ -20,6 +20,9 @@
 
   var ACC = 0x2cf2c2, ACC2 = 0x9df7e2, BG = 0x04060a;
 
+  /* Heavy WebGL work is deferred one frame so the overlay paints first;
+     the intro looks identical, the page is no longer blank while shaders compile. */
+  function boot() {
   var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -269,4 +272,6 @@
     raf = requestAnimationFrame(loop);
   }
   raf = requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(function () { setTimeout(boot, 0); });
 })();
